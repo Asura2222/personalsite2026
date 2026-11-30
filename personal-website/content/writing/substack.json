@@ -1,7 +1,14 @@
 {
   "source": "https://monkeynews.substack.com/feed",
-  "syncedOn": "2026-11-01",
+  "syncedOn": "2026-11-30",
   "posts": [
+    {
+      "title": "Lessons from Building a Multiplayer Harness",
+      "url": "https://monkeynews.substack.com/p/lessons-from-building-a-multiplayer",
+      "publishedAt": "Mon, 30 Nov 2026 20:17:44 GMT",
+      "excerpt": "How we built a multiplayer agent harness for AI-native teams: capability, reliability, shared memory and multi-agent coordination across Claude Code, Codex and ChatGPT.",
+      "image": "https://substack-post-media.s3.amazonaws.com/public/images/68ac7e50-d11e-4d60-8fe4-1368cc9c360b_1200x630.png"
+    },
     {
       "title": "The Next AI Bottleneck Is Orchestration",
       "url": "https://monkeynews.substack.com/p/the-next-ai-bottleneck-is-orchestration",
