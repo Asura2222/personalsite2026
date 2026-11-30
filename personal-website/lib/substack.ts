@@ -93,7 +93,14 @@ export async function getSubstackPosts(): Promise<SubstackPost[]> {
       signal: AbortSignal.timeout(6000),
     });
     if (!response.ok) throw new Error("Substack feed unavailable.");
-    return parseSubstackFeed(await response.text());
+    const live = parseSubstackFeed(await response.text());
+    // The feed fetch is cached for an hour, so a post added to the snapshot
+    // shows on the site right away instead of waiting for the cache to expire.
+    const seen = new Set(live.map((post) => post.url));
+    return [
+      ...live,
+      ...snapshot.posts.filter((post) => !seen.has(post.url)),
+    ].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
   } catch {
     return snapshot.posts;
   }
