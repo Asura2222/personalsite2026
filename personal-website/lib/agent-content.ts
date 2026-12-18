@@ -80,7 +80,7 @@ ${skillGroups.map((group) => `### ${group.title}\n\n${group.description}.\n\nToo
 
 ## GitHub activity
 
-- ${profileProof.contributions.toLocaleString("en-US")} contributions in the last year, from a profile snapshot recorded ${profileProof.recordedOn}, including private activity.
+- ${profileProof.contributions.toLocaleString("en-US")} contributions in the last year, from my GitHub profile, recorded ${profileProof.recordedOn}, including private activity.
 - ${activity.mergedTalentOSPullRequests.toLocaleString("en-US")} merged pull requests in TalentOS, all time, synced ${activity.syncedAt}.
 - ${link("Recorded contribution calendar", url(profileProof.image))}
 - These are recorded metrics, not live counts. Private company source code is not published here.

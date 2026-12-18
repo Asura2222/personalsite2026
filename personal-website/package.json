@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sync:github": "node scripts/sync-github-activity.mjs"
+    "sync:github": "node scripts/sync-github-activity.mjs && node scripts/render-github-calendar.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
