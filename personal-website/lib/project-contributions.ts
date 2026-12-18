@@ -143,6 +143,59 @@ const contributionDrafts: ProjectContribution[] = [
     ],
   },
   {
+    slug: "openbody",
+    ownership:
+      "Designed and built OpenBody end to end: the Mac helper, the sync pipeline, the dashboard, and the MCP server.",
+    results: [
+      { value: "Open beta", label: "Public self-serve sign-up" },
+      { value: "AGPL-3.0", label: "Open-source license" },
+      { value: "5", label: "Read-only MCP tools" },
+    ],
+    areas: [
+      {
+        title: "Mac helper & menu-bar app",
+        summary: "Collect locally and sync only daily summaries.",
+        details: [
+          "Built a CLI helper that reads the last 14 days from the Mac's local health store and computes daily summaries on the device.",
+          "Built a native menu-bar app in Swift that packages the helper into a single download.",
+          "Syncs every 15 minutes while the Mac is awake, and fails loudly instead of inventing data when the local store is missing.",
+          "Stores its config with owner-only file permissions and refuses to send its token over plain HTTP to a remote host.",
+        ],
+        skills: ["Swift", "TypeScript", "macOS", "Local-first design"],
+      },
+      {
+        title: "Private MCP link for any AI",
+        summary: "Let ChatGPT or Claude read your data, and nothing else.",
+        details: [
+          "Built a remote MCP server with five read-only tools: health snapshot, metric series, sleep summary, workout summary, and data freshness.",
+          "Scoped every request to one account with HMAC-signed per-user tokens, constant-time token checks, and per-IP rate limits.",
+          "Returned bounded, precomputed summaries so tool responses stay fast and small.",
+        ],
+        skills: ["MCP", "API design", "Auth & token scoping", "Rate limiting"],
+      },
+      {
+        title: "Dashboard, accounts & data controls",
+        summary: "A small trust surface, not another health app to live in.",
+        details: [
+          "Built the Next.js dashboard around four plain-language vitals (sleep, heart rate, stress, resilience), with technical metrics in an Advanced drawer.",
+          "Added Clerk sign-in with a separate Convex namespace for each account.",
+          "Added export and delete endpoints so people can see what left their Mac and remove it.",
+          "Capped usage on the Convex deployment so a free beta cannot silently turn into a bill.",
+        ],
+        skills: ["Next.js", "Convex", "Clerk", "Product design", "Privacy by design"],
+      },
+      {
+        title: "Product spec & open-source release",
+        summary: "A clear scope, a clear license, and a public repo.",
+        details: [
+          "Wrote the product spec, build plan, and decision log, including explicit non-goals such as medical advice and write-back to the device.",
+          "Chose AGPL-3.0 and published the repo with a security policy and contribution guide.",
+        ],
+        skills: ["Product spec", "Open source", "Documentation"],
+      },
+    ],
+  },
+  {
     slug: "ai-career-product",
     displayTitle: "AI career product",
     lede: "An AI career product that became the first chapter of TalentOS.",
@@ -404,6 +457,7 @@ const draft = (slug: string) =>
 
 const talent = draft("talentos");
 const career = draft("ai-career-product");
+const openbody = draft("openbody");
 const media = draft("build-myanmar-media");
 const spaces = draft("build-myanmar-spaces");
 const frontier = draft("frontier-tower");
@@ -455,6 +509,18 @@ export const projectContributions: ProjectContribution[] = [
         skills: [...new Set(career.areas.flatMap((area) => area.skills))],
       },
     ],
+  },
+  {
+    ...openbody,
+    story:
+      "OpenBody is an open-source alternative to a Whoop subscription. A Mac helper keeps your wearable data local and gives ChatGPT or Claude read-only access to daily summaries over a private MCP link. I designed and built it as a solo open-source project.",
+    team: "Solo project",
+    contributionHeading: "What I built",
+    searchAliases: ["Whoop alternative", "Wearable data", "Health MCP"],
+    distinctive:
+      "Your AI can answer questions about your sleep and recovery without a subscription, and without your raw data leaving your Mac.",
+    highlights: ["Local-first", "MCP server", "Mac menu-bar app", "Open source"],
+    resultSummary: "Open beta · AGPL-3.0 · Read-only MCP link",
   },
   {
     ...media,
