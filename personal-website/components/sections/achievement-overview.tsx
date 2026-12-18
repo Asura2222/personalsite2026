@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ArrowUpRight, Github } from "lucide-react";
 import activity from "@/content/activity/github.json";
 import profileProof from "@/content/activity/profile-proof.json";
-import githubCalendar from "@/public/evidence/github-calendar-2026-11-01.png";
 
 const snapshotDateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -40,18 +39,20 @@ export function AchievementOverview() {
             <span>
               GitHub contributions
               <br />
-              <small>In the last year · profile snapshot</small>
+              <small>In the last year · synced {recordedDate}</small>
             </span>
           </div>
           <figure className="pv-contribution-figure">
             <Image
-              src={githubCalendar}
+              src="/evidence/github-calendar.svg"
+              width={792}
+              height={120}
               unoptimized
               className="pv-github-snapshot"
-              alt="James Win's GitHub contribution calendar, including private activity, recorded November 1, 2026."
+              alt="James Win's GitHub contribution calendar, including private activity, recorded {recordedDate}."
             />
             <figcaption>
-              <span>Actual GitHub calendar · Nov 1, 2026</span>
+              <span>GitHub contribution calendar · {recordedDate}</span>
               <a href="https://github.com/Asura2222">
                 View GitHub <ArrowUpRight size={11} />
               </a>
@@ -62,8 +63,8 @@ export function AchievementOverview() {
               {activity.mergedTalentOSPullRequests.toLocaleString("en-US")}{" "}
               merged PRs in TalentOS
             </strong>{" "}
-            · All time, synced {recordedDate}. Calendar shown from my profile
-            snapshot, including private activity.
+            · All time, synced {recordedDate}. Calendar drawn from my GitHub
+            activity, including private work.
           </p>
         </section>
         <section className="pv-audience" aria-labelledby="audience-title">
