@@ -87,6 +87,46 @@ const projectSeeds: ProjectSeed[] = [
     accent: "purple",
   },
   {
+    slug: "openbody",
+    title: "OpenBody",
+    category: "Open source · Health data",
+    summary:
+      "An open-source alternative to a Whoop subscription: your wearable data stays on your Mac, and ChatGPT or Claude can read it through a private link.",
+    outcome: "Open beta · AGPL-3.0",
+    role: "Creator · Product & engineering",
+    period: "December 2026",
+    skills: ["Technical", "Product"],
+    tools: ["TypeScript", "Next.js", "Convex", "Clerk", "MCP", "Swift"],
+    intro:
+      "OpenBody turns local wearable data into a private, read-only MCP link that any AI can use. There is no subscription and no app to live in: you ask ChatGPT or Claude how you slept.",
+    contribution:
+      "Designed and built OpenBody end to end: the product spec, the Mac helper and menu-bar app, the ingest pipeline, the dashboard, and the MCP server.",
+    challenge:
+      "Make personal health data useful to an AI without handing it over: raw readings stay on the Mac, and only daily summaries reach the cloud.",
+    decisions: [
+      {
+        title: "Raw data stays on your Mac",
+        description:
+          "The helper computes daily summaries locally and syncs only those, capped in size and rate, so the cloud never holds the raw stream.",
+      },
+      {
+        title: "Read-only by design",
+        description:
+          "The MCP server exposes five read-only tools behind per-account signed tokens with rate limits. Nothing writes back to the strap or the helper.",
+      },
+      {
+        title: "Open source, with a clear license",
+        description:
+          "AGPL-3.0 lets anyone self-host and modify it, while a modified hosted service must publish its source.",
+      },
+    ],
+    links: [
+      { label: "OpenBody on GitHub", href: "https://github.com/Asura2222/openbody" },
+      { label: "Try the open beta", href: "https://openbody.vercel.app" },
+    ],
+    accent: "green",
+  },
+  {
     slug: "ai-career-product",
     title: "An AI career product",
     category: "Earlier TalentOS product",
